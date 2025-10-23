@@ -39,19 +39,27 @@ ENV/
 # Logs
 *.log
 logs/
+.claude/ 
 
 # Downloaded content and output files
 downloads/
 output/
+test_outputs/
 *.md
 !README.md
 !CLAUDE.md
 !doc/*.md
 
+# Crawl reports
+crawl_report.json
+*_report.json
+
 # Temporary files
 temp/
 tmp/
 .cache/
+*.tmp
+*.temp
 
 # Testing
 .coverage

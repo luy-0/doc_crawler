@@ -13,17 +13,17 @@ def test_urls():
         {
             "name": "Python官方文档",
             "url": "https://docs.python.org/3/tutorial/introduction.html",
-            "output": "test_outputs/python_intro.md"
+            "output": "output/test_single/python_intro.md"
         },
         {
             "name": "GitHub文档",
             "url": "https://docs.github.com/en/get-started/quickstart/hello-world",
-            "output": "test_outputs/github_hello.md"
+            "output": "output/test_single/github_hello.md"
         },
         {
             "name": "MDN文档",
             "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction",
-            "output": "test_outputs/mdn_js_intro.md"
+            "output": "output/test_single/mdn_js_intro.md"
         }
     ]
     
@@ -31,7 +31,7 @@ def test_urls():
     logger = setup_logger(level="INFO")
     
     # 创建输出目录
-    os.makedirs("test_outputs", exist_ok=True)
+    os.makedirs("output/test_single", exist_ok=True)
     
     processor = SinglePageProcessor()
     
@@ -68,7 +68,7 @@ def test_urls():
     
     print(f"\n{'='*50}")
     print("所有测试完成!")
-    print("请查看 test_outputs/ 目录中的生成文件")
+    print("请查看 output/test_single/ 目录中的生成文件")
 
 def demo_usage():
     """演示基本用法"""

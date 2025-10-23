@@ -24,13 +24,14 @@ class SinglePageProcessor:
         self.extractor = ContentExtractor()
         self.converter = MarkdownConverter()
     
-    def process(self, url: str, output_path: Optional[str] = None) -> bool:
+    def process(self, url: str, output_path: Optional[str] = None, page_index: int = None) -> bool:
         """
         处理单个页面
         
         Args:
             url: 页面URL
             output_path: 输出文件路径，默认为当前目录下的output.md
+            page_index: 页面编号（用于添加到文档标题前）
             
         Returns:
             处理是否成功
@@ -53,7 +54,7 @@ class SinglePageProcessor:
             title = self.extractor.extract_title(html_content)
             
             # 4. 转换为Markdown
-            markdown_content = self.converter.convert(main_content, url, title)
+            markdown_content = self.converter.convert(main_content, url, title, page_index)
             if not markdown_content:
                 logger.error("Markdown转换失败")
                 return False
